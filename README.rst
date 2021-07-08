@@ -1,3 +1,12 @@
+**Note** The part for the retelimit-recorder documentation is not included in the documentation link, so check below.
+
+This is not yet published to pypi so you have to install it via the source.   
+
+Install:  
+
+   pip install git+https://github.com/mohammadrabetian/django-ratelimit.git@d39f52ca3f170c73a72428fdcb5b7d11359afd8b
+
+
 ================
 Django Ratelimit
 ================
@@ -13,8 +22,6 @@ variable.
 :License:       Apache Software License 2.0; see LICENSE file
 :Issues:        https://github.com/jsocol/django-ratelimit/issues
 :Documentation: http://django-ratelimit.readthedocs.io/
-
-**Note** This part of the documentation is not included in the above link, so check below.   
 
     
 ``Documentation specific to the ratelimit-recorder``
@@ -40,9 +47,8 @@ Defaults to ``ratelimit.record_handlers.database.DatabaseRecordHandler``
 - ``ratelimit.record_handlers.cache.CacheRecordHandler``
 
 You should provide one of the above as a string , e.g.  
-
-.. code-block:: python
-    RATELIMIT_RECORD_HANDLER = "ratelimit.record_handlers.cache.CacheRecordHandler"
+    RATELIMIT_RECORD_HANDLER = "ratelimit.record_handlers.cache.CacheRecordHandler"   
+    
 ``RATELIMIT_ENABLE_ADMIN``
 --------------------------
 
