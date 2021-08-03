@@ -42,12 +42,12 @@ but more secure way to record your logs depending on your throughput.
 
 Defaults to ``ratelimit.record_handlers.database.DatabaseRecordHandler``
 
-- ``ratelimit.record_handlers.database.DatabaseRecordHandler``
+- ``django_ratelimit.record_handlers.database.DatabaseRecordHandler``
 
-- ``ratelimit.record_handlers.cache.CacheRecordHandler``
+- ``django_ratelimit.record_handlers.cache.CacheRecordHandler``
 
 You should provide one of the above as a string , e.g.  
-    RATELIMIT_RECORD_HANDLER = "ratelimit.record_handlers.cache.CacheRecordHandler"   
+    RATELIMIT_RECORD_HANDLER = "django_ratelimit.record_handlers.cache.CacheRecordHandler"   
     
 ``RATELIMIT_ENABLE_ADMIN``
 --------------------------
