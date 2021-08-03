@@ -40,7 +40,7 @@ or database backend. There are trade offs, cache backend is fast and doesn't bec
 but it isn't as secure as a database backend. Using a database backend could be an expensive,
 but more secure way to record your logs depending on your throughput.
 
-Defaults to ``ratelimit.record_handlers.database.DatabaseRecordHandler``
+Defaults to ``django_ratelimit.record_handlers.database.DatabaseRecordHandler``
 
 - ``django_ratelimit.record_handlers.database.DatabaseRecordHandler``
 
