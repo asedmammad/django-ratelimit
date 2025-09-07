@@ -27,3 +27,17 @@ class ExceededLimitRecord(BaseModel):
     class Meta:
         verbose_name = _("exceeded limit record")
         verbose_name_plural = _("exceeded limit records")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user_agent", "ip_address", "username", "path_info"],
+                name="unique_rate_limit_record"
+            )
+        ]
+        indexes = [
+            # Composite index for the exact query pattern used in database handler
+            # This optimizes the filter() operations in exceeded_limit_record()
+            models.Index(
+                fields=["user_agent", "ip_address", "username", "path_info"],
+                name="idx_rate_limit_lookup"
+            ),
+        ]
