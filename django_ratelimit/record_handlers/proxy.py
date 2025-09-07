@@ -5,7 +5,7 @@ from django_ratelimit.record_handlers.base import (
     AbstractRateLimitRecordHandler,
     RateLimitRecordHandler,
 )
-from django_ratelimit.record_handlers.helpers import toggleable
+from django_ratelimit.record_handlers.helpers import safe_execution, toggleable
 
 
 class RateLimitRecordProxy(AbstractRateLimitRecordHandler):
@@ -28,6 +28,7 @@ class RateLimitRecordProxy(AbstractRateLimitRecordHandler):
         return cls.implementation
 
     @classmethod
+    @safe_execution
     @toggleable
     def exceeded_limit_record(cls, request, **kwargs):
         return cls.get_implementation().exceeded_limit_record(request, **kwargs)

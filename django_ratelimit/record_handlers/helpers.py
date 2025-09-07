@@ -52,6 +52,28 @@ def toggleable(func) -> Callable:
     return inner
 
 
+def safe_execution(func) -> Callable:
+    """
+    Decorator that safely executes a function by silencing all exceptions.
+    
+    If any exception occurs during function execution, it is silently caught
+    and None is returned, allowing the execution flow to continue without
+    interruption.
+    
+    This decorator is suitable for non-critical functions where exceptions
+    should not break the main application flow.
+    """
+    
+    def inner(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except Exception:
+            # Silently catch all exceptions and return None
+            return None
+    
+    return inner
+
+
 def get_cache() -> BaseCache:
     """
     Get the cache instance RateLimit is configured to use with ``settings.RATELIMIT_USE_CACHE``
